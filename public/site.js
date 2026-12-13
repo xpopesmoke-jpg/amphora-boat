@@ -8,7 +8,7 @@
     phoneDisplay: '+385 99 610 8522',
     phone: '+385996108522',
     email: 'amphorayacht@gmail.com',
-    instagram: '',                        // add the handle to show it in the footer
+    instagram: 'amphoraboat',                        // add the handle to show it in the footer
     contactsArePlaceholders: false,
     // ---- availability: a public Google Calendar + an API key limited to this site ----
     // ---- prices in EUR ----

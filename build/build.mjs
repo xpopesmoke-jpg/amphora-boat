@@ -76,6 +76,24 @@ ${LANGS.map(l => `<link rel="alternate" hreflang="${l}" href="${DOMAIN}${pathOf(
 <link rel="preload" as="image" href="${base}assets/hero.webp" media="(min-width: 721px)">
 <link rel="stylesheet" href="${base}scrollcraft.css?v=${VER}">
 <link rel="stylesheet" href="${base}site.css?v=${VER}">
+<script type="application/ld+json">${JSON.stringify({
+  '@context': 'https://schema.org',
+  '@type': 'LocalBusiness',
+  '@id': DOMAIN + '/#business',
+  name: 'Amphora Boat',
+  description: get(I18N[lang], 'meta.desc'),
+  url: DOMAIN + pathOf(lang),
+  image: DOMAIN + '/assets/hero.webp',
+  logo: DOMAIN + '/assets/favicon.png',
+  telephone: '+385996108522',
+  email: 'amphorayacht@gmail.com',
+  priceRange: '€€€',
+  currenciesAccepted: 'EUR',
+  address: { '@type': 'PostalAddress', addressLocality: 'Omiš', addressRegion: 'Splitsko-dalmatinska županija', addressCountry: 'HR' },
+  geo: { '@type': 'GeoCoordinates', latitude: 43.4446, longitude: 16.6886 },
+  areaServed: ['Omiš', 'Brač', 'Split'],
+  sameAs: ['https://www.instagram.com/amphoraboat/', GOOGLE_REVIEWS_URL]
+}).replace(/</g, '\\u003c')}</script>
 <noscript><style>[data-sc-in],[data-sc-stagger]>*{opacity:1!important;transform:none!important}</style></noscript>
 </head>
 <body>
@@ -273,6 +291,7 @@ ${LANGS.map(l => `<link rel="alternate" hreflang="${l}" href="${DOMAIN}${pathOf(
           <label class="req__name"><span data-i18n="book.name"></span><input type="text" name="name" autocomplete="name" maxlength="60"></label>
           <div class="req__total"><span data-i18n="book.total"></span><strong data-total></strong></div>
           <p class="fine fine--sm" data-i18n="book.fine"></p>
+          <p class="fine fine--sm" data-i18n="book.privacy"></p>
           <a class="btn btn--wide" data-wa href="#book" rel="noopener" aria-disabled="true"><span data-i18n="book.wa"></span></a>
           <p class="req__mail"><a data-mail href="#book"><span data-i18n="book.mail"></span></a> <span class="req__addr" data-mail-addr></span></p>
           <p class="req__mail"><span data-i18n="book.call"></span>: <a data-c="tel2" href="#book"></a></p>

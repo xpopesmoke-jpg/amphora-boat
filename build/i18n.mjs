@@ -160,6 +160,7 @@ export const I18N = {
       "fine": "*Prices are for the usual route. Big changes to the destinations or special requests may change the price.",
       "email": "Your email (required)",
       "emailErr": "Please add your email so we can confirm your trip.",
+      "privacy": "We use your name and email only to answer and confirm your trip. After it, we may email you now and then about our trips. Just reply and we stop.",
       "msgEmail": "Email",
       "call": "Or call us"
     },
@@ -374,6 +375,7 @@ export const I18N = {
       "fine": "*Die Preise gelten für die übliche Route. Größere Änderungen der Ziele oder besondere Wünsche können den Preis ändern.",
       "email": "Ihre E-Mail (Pflichtfeld)",
       "emailErr": "Bitte geben Sie Ihre E-Mail an, damit wir Ihre Tour bestätigen können.",
+      "privacy": "Name und E-Mail nutzen wir nur, um Ihre Anfrage zu beantworten und die Tour zu bestätigen. Danach schreiben wir Ihnen eventuell ab und zu über unsere Ausflüge. Eine kurze Antwort genügt, und wir hören auf.",
       "msgEmail": "E-Mail",
       "call": "Oder rufen Sie uns an"
     },
@@ -588,6 +590,7 @@ export const I18N = {
       "fine": "*Cijene vrijede za uobičajenu rutu. Veće promjene odredišta ili posebni zahtjevi mogu promijeniti cijenu.",
       "email": "Vaša e-pošta (obavezno)",
       "emailErr": "Upišite svoju e-poštu kako bismo mogli potvrditi izlet.",
+      "privacy": "Ime i e-poštu koristimo samo da odgovorimo na upit i potvrdimo izlet. Nakon izleta možemo vam ponekad pisati o našim izletima. Dovoljno je odgovoriti i prestajemo.",
       "msgEmail": "E-pošta",
       "call": "Ili nas nazovite"
     },

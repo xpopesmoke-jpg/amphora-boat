@@ -3,6 +3,7 @@
 import { I18N } from './i18n.mjs';
 import { REVIEWS } from './reviews.mjs';
 import { PRICES } from './prices.mjs';
+import { GUIDE } from './guide.mjs';
 // Link to the Google Business profile (reviews)
 const GOOGLE_REVIEWS_URL = 'https://maps.app.goo.gl/eMY9RNvuRiQBUFsK9';
 import { writeFileSync, mkdirSync, readFileSync } from 'node:fs';
@@ -21,6 +22,28 @@ const VER = (() => {
   h.update(JSON.stringify(I18N)); h.update(JSON.stringify(PRICES));
   return h.digest('hex').slice(0, 10);
 })();
+const BIZ = {
+  '@type': 'LocalBusiness',
+  '@id': DOMAIN + '/#business',
+  name: 'Amphora Boat',
+  url: DOMAIN + '/',
+  image: DOMAIN + '/assets/hero.webp',
+  logo: DOMAIN + '/assets/logo.webp',
+  telephone: '+385996108522',
+  email: 'amphorayacht@gmail.com',
+  priceRange: '€€€',
+  currenciesAccepted: 'EUR',
+  paymentAccepted: 'Cash, card',
+  address: { '@type': 'PostalAddress', streetAddress: 'Put Skalica 4', postalCode: '21310', addressLocality: 'Omiš', addressRegion: 'Splitsko-dalmatinska županija', addressCountry: 'HR' },
+  geo: { '@type': 'GeoCoordinates', latitude: 43.4446, longitude: 16.6886 },
+  areaServed: ['Omiš', 'Brač', 'Split', 'Makarska Riviera'],
+  sameAs: ['https://www.instagram.com/amphoraboat/', 'https://maps.app.goo.gl/eMY9RNvuRiQBUFsK9']
+};
+const ld = obj => `<script type="application/ld+json">${JSON.stringify(obj).replace(/</g, '\\u003c')}</script>`;
+const offers = (lang, url) => [
+  { '@type': 'Offer', name: lang === 'de' ? 'Ganzer Tag' : lang === 'hr' ? 'Cijeli dan' : 'Full day', price: String(PRICES.full), priceCurrency: 'EUR', url, availability: 'https://schema.org/InStock' },
+  { '@type': 'Offer', name: lang === 'de' ? 'Halber Tag' : lang === 'hr' ? 'Pola dana' : 'Half day', price: String(PRICES.half), priceCurrency: 'EUR', url, availability: 'https://schema.org/InStock' }
+];
 const pathOf = l => (l === 'en' ? '/' : `/${l}/`);
 const fill = v => typeof v === 'string' ? v.replace(/\{full\}/g, PRICES.full).replace(/\{half\}/g, PRICES.half) : v;
 const get = (o, p) => fill(p.split('.').reduce((a, k) => (a == null ? a : a[k]), o));
@@ -76,24 +99,13 @@ ${LANGS.map(l => `<link rel="alternate" hreflang="${l}" href="${DOMAIN}${pathOf(
 <link rel="preload" as="image" href="${base}assets/hero.webp" media="(min-width: 721px)">
 <link rel="stylesheet" href="${base}scrollcraft.css?v=${VER}">
 <link rel="stylesheet" href="${base}site.css?v=${VER}">
-<script type="application/ld+json">${JSON.stringify({
-  '@context': 'https://schema.org',
-  '@type': 'LocalBusiness',
-  '@id': DOMAIN + '/#business',
-  name: 'Amphora Boat',
-  description: get(I18N[lang], 'meta.desc'),
-  url: DOMAIN + pathOf(lang),
-  image: DOMAIN + '/assets/hero.webp',
-  logo: DOMAIN + '/assets/favicon.png',
-  telephone: '+385996108522',
-  email: 'amphorayacht@gmail.com',
-  priceRange: '€€€',
-  currenciesAccepted: 'EUR',
-  address: { '@type': 'PostalAddress', streetAddress: 'Put Skalica 4', postalCode: '21310', addressLocality: 'Omiš', addressRegion: 'Splitsko-dalmatinska županija', addressCountry: 'HR' },
-  geo: { '@type': 'GeoCoordinates', latitude: 43.4446, longitude: 16.6886 },
-  areaServed: ['Omiš', 'Brač', 'Split'],
-  sameAs: ['https://www.instagram.com/amphoraboat/', GOOGLE_REVIEWS_URL]
-}).replace(/</g, '\\u003c')}</script>
+${ld({ '@context': 'https://schema.org', '@graph': [
+  { ...BIZ, description: get(I18N[lang], 'meta.desc') },
+  { '@type': 'TouristTrip', '@id': DOMAIN + pathOf(lang) + '#trip', name: get(I18N[lang], 'meta.title'), description: get(I18N[lang], 'meta.desc'), inLanguage: lang,
+    touristType: ['Families', 'Groups of friends', 'Couples'], provider: { '@id': DOMAIN + '/#business' }, offers: offers(lang, DOMAIN + pathOf(lang)),
+    itinerary: { '@type': 'ItemList', itemListElement: GUIDE[lang].stops.map((n, i) => ({ '@type': 'ListItem', position: i + 1, item: { '@type': 'Place', name: n } })) } },
+  { '@type': 'FAQPage', mainEntity: I18N[lang].faq.q.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: fill(a) } })) }
+] })}
 <noscript><style>[data-sc-in],[data-sc-stagger]>*{opacity:1!important;transform:none!important}</style></noscript>
 </head>
 <body>
@@ -294,7 +306,7 @@ ${LANGS.map(l => `<link rel="alternate" hreflang="${l}" href="${DOMAIN}${pathOf(
           <p class="fine fine--sm" data-i18n="book.privacy"></p>
           <a class="btn btn--wide" data-wa href="#book" rel="noopener" aria-disabled="true"><span data-i18n="book.wa"></span></a>
           <p class="req__mail"><a data-mail href="#book"><span data-i18n="book.mail"></span></a> <span class="req__addr" data-mail-addr></span></p>
-          <p class="req__mail"><span data-i18n="book.call"></span>: <a data-c="tel2" href="#book"></a></p>
+          <p class="req__mail"><span data-i18n="book.call"></span>: <a data-c="tel2" href="tel:+385996108522">+385 99 610 8522</a></p>
           <p class="req__note" data-i18n="book.note"></p>
         </form>
       </div>
@@ -319,12 +331,13 @@ ${LANGS.map(l => `<link rel="alternate" hreflang="${l}" href="${DOMAIN}${pathOf(
       <a class="btn" href="#book" data-i18n="nav.cta"></a>
     </div>
     <footer class="foot">
-      <p><strong>Amphora Boat</strong> · <span data-i18n="foot.place"></span></p>
+      <p><strong>Amphora Boat</strong> · Put Skalica 4, 21310 <span data-i18n="foot.place"></span></p>
+      <p><a class="foot__guide" href="${GUIDE[lang].path}" data-i18n="foot.guide"></a></p>
       <ul class="foot__links">
-        <li>WhatsApp <a data-c="wa" href="#book"></a></li>
-        <li><span data-i18n="foot.phone"></span> <a data-c="tel" href="#book"></a></li>
-        <li>Email <a data-c="mail" href="#book"></a></li>
-        <li data-ig-row>Instagram <a data-c="ig" href="#book"></a></li>
+        <li>WhatsApp <a data-c="wa" href="https://wa.me/385996108522">+385 99 610 8522</a></li>
+        <li><span data-i18n="foot.phone"></span> <a data-c="tel" href="tel:+385996108522">+385 99 610 8522</a></li>
+        <li>Email <a data-c="mail" href="mailto:amphorayacht@gmail.com">amphorayacht@gmail.com</a></li>
+        <li data-ig-row>Instagram <a data-c="ig" href="https://instagram.com/amphoraboat">@amphoraboat</a></li>
       </ul>
       <p class="foot__ph" data-foot-ph hidden><span class="tag" data-i18n="foot.ph"></span></p>
       <p class="foot__rights" data-i18n="foot.rights"></p>
@@ -373,4 +386,150 @@ for (const lang of LANGS) {
   writeFileSync(join(dir, 'index.html'), render(lang));
 }
 writeFileSync(join(OUT, 'i18n.js'), 'window.AMPHORA_PRICES=' + JSON.stringify(PRICES) + ';\nwindow.AMPHORA_I18N=' + JSON.stringify(I18N) + ';\n');
-console.log('built', LANGS.join(', '));
+
+// ---------- Route guide pages (EN / DE / HR) ----------
+function guidePage(lang) {
+  const g = GUIDE[lang], f = v => esc(fill(v));
+  const home = pathOf(lang), url = DOMAIN + g.path;
+  const alts = LANGS.map(l => `<link rel="alternate" hreflang="${l}" href="${DOMAIN}${GUIDE[l].path}">`).join('\n');
+  const langLinks = LANGS.map(l => `<a href="${GUIDE[l].path}" hreflang="${l}"${l === lang ? ' aria-current="true"' : ''}>${l.toUpperCase()}</a>`).join('');
+  const graph = { '@context': 'https://schema.org', '@graph': [
+    BIZ,
+    { '@type': 'TouristTrip', '@id': url + '#trip', name: fill(g.h1), description: fill(g.desc), inLanguage: lang, url,
+      touristType: ['Families', 'Groups of friends', 'Couples'], provider: { '@id': DOMAIN + '/#business' }, offers: offers(lang, url),
+      itinerary: { '@type': 'ItemList', itemListElement: g.stops.map((n, i) => ({ '@type': 'ListItem', position: i + 1, item: { '@type': 'Place', name: n } })) } },
+    { '@type': 'FAQPage', mainEntity: g.faq.map(([q, a]) => ({ '@type': 'Question', name: fill(q), acceptedAnswer: { '@type': 'Answer', text: fill(a) } })) },
+    { '@type': 'BreadcrumbList', itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Amphora Boat', item: DOMAIN + home },
+      { '@type': 'ListItem', position: 2, name: fill(g.h1), item: url } ] }
+  ] };
+  const secs = g.sections.map(([h, p], i) => `
+      <section class="guide__sec">
+        <h2>${f(h)}</h2>
+        <p>${f(p)}</p>
+      </section>${i === 0 ? `
+      <figure class="guide__img"><img src="/assets/step2.webp" width="1000" height="750" loading="lazy" decoding="async" alt="${f(g.imgAlt[0])}"></figure>` : i === 2 ? `
+      <figure class="guide__img"><img src="/assets/step3.webp" width="1000" height="750" loading="lazy" decoding="async" alt="${f(g.imgAlt[1])}"></figure>` : ''}`).join('');
+  const faq = g.faq.map(([q, a]) => `
+        <details class="faq__item"><summary>${f(q)}</summary><p>${f(a)}</p></details>`).join('');
+  return `<!doctype html>
+<html lang="${lang}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>${f(g.title)}</title>
+<meta name="description" content="${f(g.desc)}">
+<meta name="theme-color" content="#06202b">
+<link rel="canonical" href="${url}">
+${alts}
+<link rel="alternate" hreflang="x-default" href="${DOMAIN}${GUIDE.en.path}">
+<meta property="og:type" content="article">
+<meta property="og:title" content="${f(g.title)}">
+<meta property="og:description" content="${f(g.desc)}">
+<meta property="og:image" content="${DOMAIN}/assets/step2.webp">
+<link rel="icon" href="/assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Josefin+Sans:wght@300;400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/scrollcraft.css?v=${VER}">
+<link rel="stylesheet" href="/site.css?v=${VER}">
+${ld(graph)}
+</head>
+<body class="guide-page">
+<header class="bar is-solid">
+  <a class="bar__brand" href="${home}" aria-label="Amphora Boat">
+    <img src="/assets/logo.webp" width="40" height="40" alt="">
+    <span>Amphora Boat</span>
+  </a>
+  <nav class="bar__lang" aria-label="Language">${langLinks}</nav>
+  <a class="btn btn--sm bar__cta" href="${home}#book">${f(g.cta)}</a>
+</header>
+<main class="guide">
+  <article class="wrap wrap--narrow">
+    <p class="kicker">${f(g.kicker)}</p>
+    <h1 class="display display--lg">${f(g.h1)}</h1>
+    <p class="lede">${f(g.lede)}</p>
+    <p class="guide__act"><a class="btn" href="${home}#book">${f(g.cta)}</a> <a class="guide__rev" href="https://maps.app.goo.gl/eMY9RNvuRiQBUFsK9" target="_blank" rel="noopener">${f(g.reviews)}</a></p>
+    ${secs}
+    <section class="guide__sec">
+      <h2>${f(g.faqH)}</h2>
+      <div class="faq__list">${faq}
+      </div>
+    </section>
+    <p class="guide__act"><a class="btn" href="${home}#book">${f(g.cta)}</a></p>
+    <p class="guide__back"><a href="${home}">${f(g.back)}</a></p>
+  </article>
+</main>
+<footer class="foot">
+  <p><strong>Amphora Boat</strong> · Put Skalica 4, 21310 ${esc(I18N[lang].foot.place)}</p>
+  <ul class="foot__links">
+    <li>WhatsApp <a href="https://wa.me/385996108522">+385 99 610 8522</a></li>
+    <li>${esc(I18N[lang].foot.phone)} <a href="tel:+385996108522">+385 99 610 8522</a></li>
+    <li>Email <a href="mailto:amphorayacht@gmail.com">amphorayacht@gmail.com</a></li>
+    <li>Instagram <a href="https://instagram.com/amphoraboat">@amphoraboat</a></li>
+  </ul>
+  <p class="foot__rights">${esc(I18N[lang].foot.rights)}</p>
+</footer>
+</body>
+</html>
+`;
+}
+for (const lang of LANGS) {
+  const dir = join(OUT, GUIDE[lang].path);
+  mkdirSync(dir, { recursive: true });
+  writeFileSync(join(dir, 'index.html'), guidePage(lang));
+}
+
+// ---------- sitemap.xml, robots.txt, llms.txt ----------
+const today = new Date().toISOString().slice(0, 10);
+const group = paths => paths.map(p => `  <url>
+    <loc>${DOMAIN}${p}</loc>
+    <lastmod>${today}</lastmod>
+${paths.map((q, i) => `    <xhtml:link rel="alternate" hreflang="${LANGS[i]}" href="${DOMAIN}${q}"/>`).join('\n')}
+  </url>`).join('\n');
+writeFileSync(join(OUT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+${group(LANGS.map(pathOf))}
+${group(LANGS.map(l => GUIDE[l].path))}
+</urlset>
+`);
+writeFileSync(join(OUT, 'robots.txt'), `# Search engines and AI assistants are welcome to read and cite this site.
+User-agent: *
+Allow: /
+Disallow: /owner/
+Disallow: /api/
+
+Sitemap: ${DOMAIN}/sitemap.xml
+`);
+writeFileSync(join(OUT, 'llms.txt'), `# Amphora Boat
+
+> Private skippered boat trips from Omiš, Croatia, to the island of Brač. One group per trip, up to 10 guests. Full day €${PRICES.full}, half day €${PRICES.half}, for the whole boat. Skipper, fuel, food and drinks included.
+
+## Key facts
+- Departure: Omiš harbour, Croatia (Put Skalica 4, 21310 Omiš). Pickups from nearby places on request.
+- Destination: island of Brač: swim coves, Pučišća, Postira or Splitska. The route is flexible and agreed with the skipper.
+- Full day: from 10:00, eight hours or longer, €${PRICES.full} for the whole boat.
+- Half day: 8:00 to 13:00 or 14:00 to 19:00, €${PRICES.half} for the whole boat.
+- Included: skipper, fuel, cold plates (prosciutto, cheese, pancetta, seasonal fruit), drinks, paddleboard (SUP), snorkelling gear, water toys.
+- Boat: Beneteau Antares 9, refitted 2025, 2 × 105 hp inboard engines, shade, cabin and toilet.
+- No boat licence needed. Free cancellation at any time. No deposit, pay on the day. Bad weather: moved or cancelled free.
+- Reviews: 5.0 stars from 80 Google reviews.
+- Season: May to October.
+- Languages on the website: English, German, Croatian.
+
+## Contact and booking
+- Website: ${DOMAIN}/ (booking request form with live calendar)
+- WhatsApp and phone: +385 99 610 8522
+- Email: amphorayacht@gmail.com
+- Instagram: https://instagram.com/amphoraboat
+- Google reviews: https://maps.app.goo.gl/eMY9RNvuRiQBUFsK9
+
+## Pages
+- [Home (English)](${DOMAIN}/)
+- [Startseite (Deutsch)](${DOMAIN}/de/)
+- [Početna (Hrvatski)](${DOMAIN}/hr/)
+- [Private boat trip from Omiš to Brač: route guide](${DOMAIN}${GUIDE.en.path})
+- [Private Bootstour von Omiš nach Brač](${DOMAIN}${GUIDE.de.path})
+- [Privatni izlet brodom iz Omiša na Brač](${DOMAIN}${GUIDE.hr.path})
+`);
+console.log('built', LANGS.join(', '), '+ guide pages, sitemap, robots, llms.txt');

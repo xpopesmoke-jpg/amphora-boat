@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://amphoraboat.com/</loc>
+    <lastmod>2026-12-13</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://amphoraboat.com/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://amphoraboat.com/de/"/>
+    <xhtml:link rel="alternate" hreflang="hr" href="https://amphoraboat.com/hr/"/>
+  </url>
+  <url>
+    <loc>https://amphoraboat.com/de/</loc>
+    <lastmod>2026-12-13</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://amphoraboat.com/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://amphoraboat.com/de/"/>
+    <xhtml:link rel="alternate" hreflang="hr" href="https://amphoraboat.com/hr/"/>
+  </url>
+  <url>
+    <loc>https://amphoraboat.com/hr/</loc>
+    <lastmod>2026-12-13</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://amphoraboat.com/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://amphoraboat.com/de/"/>
+    <xhtml:link rel="alternate" hreflang="hr" href="https://amphoraboat.com/hr/"/>
+  </url>
+  <url>
+    <loc>https://amphoraboat.com/boat-trip-omis-brac/</loc>
+    <lastmod>2026-12-13</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://amphoraboat.com/boat-trip-omis-brac/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://amphoraboat.com/de/bootstour-omis-brac/"/>
+    <xhtml:link rel="alternate" hreflang="hr" href="https://amphoraboat.com/hr/izlet-brodom-omis-brac/"/>
+  </url>
+  <url>
+    <loc>https://amphoraboat.com/de/bootstour-omis-brac/</loc>
+    <lastmod>2026-12-13</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://amphoraboat.com/boat-trip-omis-brac/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://amphoraboat.com/de/bootstour-omis-brac/"/>
+    <xhtml:link rel="alternate" hreflang="hr" href="https://amphoraboat.com/hr/izlet-brodom-omis-brac/"/>
+  </url>
+  <url>
+    <loc>https://amphoraboat.com/hr/izlet-brodom-omis-brac/</loc>
+    <lastmod>2026-12-13</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://amphoraboat.com/boat-trip-omis-brac/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://amphoraboat.com/de/bootstour-omis-brac/"/>
+    <xhtml:link rel="alternate" hreflang="hr" href="https://amphoraboat.com/hr/izlet-brodom-omis-brac/"/>
+  </url>
+</urlset>

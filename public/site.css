@@ -377,3 +377,20 @@ button, input { font: inherit; color: inherit; }
   .btn, .dock, .round, .day { transition: none; }
 }
 .foot__owner { font-size: 0.8rem; }
+
+/* ---------- Route guide pages ---------- */
+.guide { padding: calc(var(--bar-h, 4.5rem) + 2.5rem) 0 3rem; }
+.guide .kicker { margin-bottom: 1rem; }
+.guide h1 { margin-bottom: 1.25rem; }
+.guide .lede { max-width: 40rem; }
+.guide__act { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.5rem; margin: 1.75rem 0 0.5rem; }
+.guide__rev { color: var(--sc-ink); text-underline-offset: 0.2em; }
+.guide__sec { margin-top: 2.75rem; }
+.guide__sec h2 { font-family: var(--sc-font-display); font-weight: 400; font-size: clamp(1.45rem, 1.2rem + 1vw, 1.9rem); line-height: 1.15; margin-bottom: 0.8rem; }
+.guide__sec p { color: var(--sc-ink-soft); font-size: 1.06rem; line-height: 1.65; max-width: 40rem; }
+.guide__img { margin: 2rem 0 0; border-radius: 1rem; overflow: hidden; }
+.guide__img img { display: block; width: 100%; height: auto; }
+.guide__back { margin-top: 2rem; font-size: 0.95rem; }
+.guide__back a { color: var(--sc-ink-soft); text-underline-offset: 0.2em; }
+.guide-page .foot { padding-bottom: calc(2rem + env(safe-area-inset-bottom)); }
+.foot__guide { color: var(--sc-ink); text-underline-offset: 0.2em; }

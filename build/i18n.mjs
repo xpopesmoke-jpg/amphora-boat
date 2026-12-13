@@ -207,6 +207,7 @@ export const I18N = {
     },
     "foot": {
       "place": "Omiš, Croatia",
+      "guide": "Route guide: private boat trip from Omiš to Brač",
       "ph": "placeholder",
       "rights": "© 2026 Amphora Boat",
       "phone": "Phone"
@@ -422,6 +423,7 @@ export const I18N = {
     },
     "foot": {
       "place": "Omiš, Kroatien",
+      "guide": "Routenführer: private Bootstour von Omiš nach Brač",
       "ph": "Platzhalter",
       "rights": "© 2026 Amphora Boat",
       "phone": "Telefon"
@@ -637,6 +639,7 @@ export const I18N = {
     },
     "foot": {
       "place": "Omiš, Hrvatska",
+      "guide": "Vodič: privatni izlet brodom iz Omiša na Brač",
       "ph": "privremeno",
       "rights": "© 2026 Amphora Boat",
       "phone": "Telefon"

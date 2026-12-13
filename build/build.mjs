@@ -89,7 +89,7 @@ ${LANGS.map(l => `<link rel="alternate" hreflang="${l}" href="${DOMAIN}${pathOf(
   email: 'amphorayacht@gmail.com',
   priceRange: '€€€',
   currenciesAccepted: 'EUR',
-  address: { '@type': 'PostalAddress', addressLocality: 'Omiš', addressRegion: 'Splitsko-dalmatinska županija', addressCountry: 'HR' },
+  address: { '@type': 'PostalAddress', streetAddress: 'Put Skalica 4', postalCode: '21310', addressLocality: 'Omiš', addressRegion: 'Splitsko-dalmatinska županija', addressCountry: 'HR' },
   geo: { '@type': 'GeoCoordinates', latitude: 43.4446, longitude: 16.6886 },
   areaServed: ['Omiš', 'Brač', 'Split'],
   sameAs: ['https://www.instagram.com/amphoraboat/', GOOGLE_REVIEWS_URL]

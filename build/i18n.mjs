@@ -120,7 +120,7 @@ export const I18N = {
       "src": "Google review",
       "more": "Read more",
       "less": "Show less",
-      "link": "See all our reviews on Google"
+      "link": "5.0 ★ from 80 reviews on Google. See them all"
     },
     "book": {
       "h": "Check dates and send a request.",
@@ -335,7 +335,7 @@ export const I18N = {
       "src": "Google-Bewertung",
       "more": "Weiterlesen",
       "less": "Weniger anzeigen",
-      "link": "Alle Bewertungen auf Google ansehen"
+      "link": "5,0 ★ aus 80 Google-Bewertungen. Alle ansehen"
     },
     "book": {
       "h": "Termine prüfen und Anfrage senden.",
@@ -550,7 +550,7 @@ export const I18N = {
       "src": "Google recenzija",
       "more": "Pročitaj više",
       "less": "Prikaži manje",
-      "link": "Pogledajte sve recenzije na Googleu"
+      "link": "5,0 ★ iz 80 recenzija na Googleu. Pogledajte sve"
     },
     "book": {
       "h": "Provjerite termine i pošaljite upit.",
